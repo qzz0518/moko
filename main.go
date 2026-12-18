@@ -793,7 +793,7 @@ func (a *app) toggleFlyout() {
 		a.fly.Close()
 		return
 	}
-	a.fly = mygo.NewFlyout(mygo.FlyoutOptions{
+	fly := mygo.NewFlyout(mygo.FlyoutOptions{
 		Tray:      a.tray,
 		Placement: mygo.PlacementBottom,
 		Gap:       4,
@@ -804,9 +804,12 @@ func (a *app) toggleFlyout() {
 		Popover:   true,
 		Content:   ui.View(a.v.Flyout),
 	})
-	a.fly.OnClosed(func() {
-		a.fly = nil
-		a.updateVisible()
+	a.fly = fly
+	fly.OnClosed(func() {
+		if a.fly == fly {
+			a.fly = nil
+			a.updateVisible()
+		}
 	})
 	a.updateVisible()
 }

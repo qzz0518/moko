@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.2
+
+### 中文
+
+- 修复在 macOS 上再次点击顶部状态栏图标时面板有时无法收起、且随后点击外部也无法关闭的问题。
+- 将 MyGo 升级至 v0.11.1，同步改善 macOS 状态栏弹窗的外观、定位与重复打开时的内存占用，并保护弹窗关闭回调不误清新建面板。
+
+### English
+
+- Fixed the macOS menu bar popover sometimes failing to dismiss when clicking its tray icon again, which also left outside clicks unable to close it.
+- Upgraded MyGo to v0.11.1, improving macOS popover appearance, positioning, and memory reuse across repeated opens, and guarded the flyout `OnClosed` callback against clearing a newer panel.
+
 ## 0.1.1
 
 ### 中文
